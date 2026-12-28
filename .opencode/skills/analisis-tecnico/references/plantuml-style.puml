@@ -1,0 +1,19 @@
+<style>
+root {
+  FontName "Segoe UI"
+  FontSize 14
+  FontColor #0F172A
+  LineColor #64748B
+  BackgroundColor #FFFFFF
+}
+element { RoundCorner 12; Shadowing 0; Padding 10; LineThickness 1.5 }
+node, component, class, participant, actor, database, artifact, rectangle, state {
+  BackgroundColor #EEF2FF
+  LineColor #4F46E5
+  FontColor #1E1B4B
+}
+arrow, arrowhead { LineColor #4F46E5; LineThickness 1.5; FontColor #334155 }
+note { BackgroundColor #FEF9C3; LineColor #FACC15; FontColor #422006; RoundCorner 8 }
+</style>
+skinparam shadowing false
+skinparam dpi 300
