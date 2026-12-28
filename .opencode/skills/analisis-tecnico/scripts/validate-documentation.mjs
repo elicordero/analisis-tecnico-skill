@@ -80,6 +80,15 @@ function validate(outputDir, { projectDir } = {}) {
         err(`La portada del manual no incluye el campo obligatorio "${field}".`);
       }
     }
+    const coverMatch = manualText.match(/portada\.(?:png|jpe?g|svg)/i);
+    if (!coverMatch) {
+      err('El manual no referencia una imagen de portada (por ejemplo assets/portada.png).');
+    } else {
+      const firstSection = manualText.search(/^##\s/m);
+      if (firstSection >= 0 && coverMatch.index > firstSection) {
+        err('La imagen de portada debe aparecer al inicio del manual, antes de las secciones.');
+      }
+    }
   }
 
   for (const file of files.filter((f) => f.endsWith('.md'))) {
@@ -154,9 +163,10 @@ function writeFixture(dir) {
   fs.mkdirSync(path.join(dir, 'assets'), { recursive: true });
   const write = (name, content = '') => fs.writeFileSync(path.join(dir, name), content);
   write('README.md', '# Demo\n\n[Manual](demo-manual-tecnico.md)\n\n![Componentes](assets/components.svg)\n');
-  write('demo-manual-tecnico.md', '# Manual\n\n| Campo | Valor |\n|---|---|\n| Nombre de la plataforma | Demo |\n| Código de uso interno | Por definir |\n| Encargo de elaboración | Por definir |\n| Número de revisión | Por definir |\n\n## Arquitectura\n\nComprobado.\n\n## Datos\n\nNo determinado.\n\n## Despliegue\n\nNo determinado.\n\n## Mantenimiento\n\nNo determinado.\n');
+  write('demo-manual-tecnico.md', '![Portada del manual técnico](assets/portada.png){width=16cm}\n\n| Campo | Valor |\n|---|---|\n| Nombre de la plataforma | Demo |\n| Código de uso interno | Por definir |\n| Encargo de elaboración | Por definir |\n| Número de revisión | Por definir |\n\n## Arquitectura\n\nComprobado.\n\n## Datos\n\nNo determinado.\n\n## Despliegue\n\nNo determinado.\n\n## Mantenimiento\n\nNo determinado.\n');
   write('findings.md', '# Findings\n');
   write('components.mmd', 'flowchart LR\n  A --> B\n');
+  write('assets/portada.png', 'placeholder');
   write('assets/components.svg', '<svg xmlns="http://www.w3.org/2000/svg"></svg>\n');
   write('mermaid-config.json', '{}\n');
   for (const name of ['README.docx', 'demo-manual-tecnico.docx', 'findings.docx', 'reference.docx']) {

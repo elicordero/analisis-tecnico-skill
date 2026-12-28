@@ -35,6 +35,7 @@ node "<ruta-a-la-skill>\scripts\validate-documentation.mjs" "$smoke\analisis-tec
 
 4. Revisar manualmente:
    - `<nombre-plataforma>-manual-tecnico.md` y `.docx` existen y tienen las secciones Arquitectura, Datos, Despliegue y Mantenimiento.
+   - `assets/portada.png` existe, es la primera página del DOCX, usa los colores de `resources/css/app.css` y el logo `public/images/logo.svg`.
    - Las variables de `.env.example` aparecen solo por nombre, sin valores.
    - Lo no comprobable en el repositorio (CI/CD, respaldos, monitoreo) figura como **No determinado** en la sección de verificación pendiente.
    - No se escribió ningún archivo dentro de `$smoke\laravel-minimo`.

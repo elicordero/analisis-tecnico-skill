@@ -13,12 +13,18 @@ Usar un tema base claro con acentos en índigo y gris pizarra. Para Mermaid, `ht
 
 ## Portada del manual en DOCX
 
-La portada del manual técnico (ver `manual-tecnico.md`) debe quedar como primera página del DOCX, antes del índice y del contenido. En el Markdown, la portada se escribe al inicio como tabla de campos y se separa del contenido con un salto de página OpenXML:
+La portada del manual técnico se diseña y renderiza según `portada.md` (referencia visual `portada-referencia.jpg`, plantilla `portada-template.html`, script `scripts/render-cover.mjs`), con los colores y logos propios de la plataforma. Generar `assets/portada.html`, `assets/portada.png` (1024×1536) y, si hay logo, copiarlo a `assets/branding/`.
+
+La portada debe quedar como primera página del DOCX, antes del índice y del contenido. El manual Markdown empieza con la imagen de portada y un salto de página OpenXML:
 
 ````markdown
+![Portada del manual técnico](assets/portada.png){width=16cm}
+
 ```{=openxml}
 <w:p><w:r><w:br w:type="page"/></w:r></w:p>
 ```
+
+## Índice
 ````
 
 Para el manual técnico, no usar `--toc` de Pandoc (coloca el índice antes de la portada). Incluir el índice después de la portada como sección `## Índice` con enlaces a las secciones, y generar el DOCX con:
@@ -28,7 +34,7 @@ pandoc <nombre-plataforma>-manual-tecnico.md -o <nombre-plataforma>-manual-tecni
   --standalone --reference-doc=reference.docx --resource-path=.
 ```
 
-Verificar en el DOCX que la portada es la página 1 y que la sección siguiente empieza en página nueva.
+Verificar en el DOCX que la portada es la página 1 y que la sección siguiente empieza en página nueva. Mantener además la tabla de campos de la portada en la sección **Resumen y metadatos** para que los datos sigan siendo editables y buscables en Word.
 
 Los selectores de PlantUML varían según la familia de diagrama (secuencia, clases, actividades). Renderizar un diagrama de prueba antes de aplicar el estilo a todo el conjunto.
 
@@ -86,5 +92,6 @@ El entregable requiere herramientas externas. Detectar su disponibilidad. **Preg
 - `java` + `plantuml.jar` — renderizado de PlantUML. Instalar un JDK y descargar el jar, o `winget install plantuml` / `choco install plantuml`.
 - Opcional: `rsvg-convert` o `inkscape` como conversión alternativa de SVG.
 - Opcional: renderizador BPMN 2.0 si se generan modelos formales.
+- `Chrome`, `Edge` o `Chromium` headless — renderizado de la portada HTML a PNG (`scripts/render-cover.mjs`, ruta forzable con `CHROME_PATH`).
 
 Informar siempre qué herramientas se instalaron. No instalar de forma silenciosa.

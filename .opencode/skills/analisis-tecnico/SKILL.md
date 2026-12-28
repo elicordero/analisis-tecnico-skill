@@ -16,8 +16,10 @@ Los detalles operativos viven en `references/` y `scripts/` junto a este `SKILL.
 | 3. Análisis Laravel/Livewire | `references/analisis-laravel-livewire.md` |
 | 4. Diagramas | `references/diagramas.md` |
 | 5. Manual técnico | `references/manual-tecnico.md` |
+| 5. Portada | `references/portada.md`, `references/portada-template.html`, `references/portada-referencia.jpg` |
 | 7. Estilo, renderizado y DOCX | `references/renderizado-docx.md` |
 | 7. Plantillas | `references/mermaid-config.json`, `references/plantuml-style.puml`, `references/reference.docx` |
+| 5/7. Render de portada | `scripts/render-cover.mjs` |
 | 6. Validación estructural | `scripts/validate-documentation.mjs` |
 
 ## 1. Objetivo
@@ -123,7 +125,7 @@ Generar solo los pertinentes al alcance. Respetar el límite de legibilidad: si 
 
 Leer `references/manual-tecnico.md` y redactar el manual técnico del sistema con estas secciones: portada obligatoria, resumen y metadatos, arquitectura, datos, despliegue, mantenimiento y verificación pendiente.
 
-La portada es la primera página del documento e incluye como mínimo: nombre de la plataforma, código de uso interno, encargo de elaboración, número de revisión, fecha de elaboración, autor o equipo elaborador, estado, clasificación de la información, alcance documentado y revisión o commit analizado. Los valores no aportados se marcan como `Por definir` o `No determinado`; no se inventan.
+La portada es la primera página del documento y sigue `references/portada.md` (referencia visual `references/portada-referencia.jpg`, plantilla `references/portada-template.html`): usa los **colores propios y logos de la plataforma** extraídos del repositorio o indicados en la solicitud, y se renderiza a `assets/portada.png` con `scripts/render-cover.mjs`. Incluye como mínimo: nombre de la plataforma, código de uso interno, encargo de elaboración, número de revisión, fecha de elaboración, autor o equipo elaborador, estado, clasificación de la información, alcance documentado y revisión o commit analizado. Los valores no aportados se marcan como `Por definir` o `No determinado`; no se inventan.
 
 Se entrega en la carpeta de salida como:
 
@@ -145,7 +147,7 @@ Antes de finalizar:
 - Revisar que los flujos respeten las llamadas observadas.
 - Identificar relaciones circulares, acoplamientos relevantes y discrepancias.
 - Señalar cualquier información que no se haya podido comprobar.
-- Comprobar que el manual incluye la portada en la primera página con código de uso interno, encargo de elaboración, número de revisión, nombre de la plataforma y demás datos mínimos, y que el DOCX la respeta como página 1 antes del índice.
+- Comprobar que el manual incluye la portada en la primera página con código de uso interno, encargo de elaboración, número de revisión, nombre de la plataforma y demás datos mínimos; que usa los colores y logos propios de la plataforma cuando existan; y que el DOCX respeta la portada como página 1 antes del índice.
 - Verificar que el manual técnico no contenga valores de entorno, credenciales ni procedimientos inventados; cada sección sin evidencia debe indicar **No determinado**.
 - Validar que los enlaces relativos a diagramas y `assets/` resuelvan desde cada documento, incluidos los README de `modules/`.
 - Comprobar que cada documento `.md` entregable tenga su `.docx` actualizado.

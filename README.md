@@ -52,7 +52,7 @@ Todos los diagramas usan un tema visual consistente (config de Mermaid y bloque 
 
 ## Manual técnico
 
-El entregable central es el manual técnico (`<nombre-plataforma>-manual-tecnico.md` / `<nombre-plataforma>-manual-tecnico.docx`), pensado para que otro desarrollador, un equipo de DevOps o soporte pueda entender, modificar, desplegar y heredar el sistema sin depender de quien lo escribió. Incluye una **portada obligatoria** en la primera página con nombre de la plataforma, código de uso interno, encargo de elaboración, número de revisión, fecha, autor, estado, clasificación, alcance y revisión o commit analizado (los valores no aportados se marcan como `Por definir` o `No determinado`):
+El entregable central es el manual técnico (`<nombre-plataforma>-manual-tecnico.md` / `<nombre-plataforma>-manual-tecnico.docx`), pensado para que otro desarrollador, un equipo de DevOps o soporte pueda entender, modificar, desplegar y heredar el sistema sin depender de quien lo escribió. Incluye una **portada obligatoria** en la primera página con los colores propios y logos de la plataforma, basada en la referencia visual incluida (`references/portada-referencia.jpg`), y los campos nombre de la plataforma, código de uso interno, encargo de elaboración, número de revisión, fecha, autor, estado, clasificación, alcance y revisión o commit analizado (los valores no aportados se marcan como `Por definir` o `No determinado`):
 
 - **Arquitectura**: capas, módulos, flujos, patrones, dependencias externas, seguridad y puntos de extensión.
 - **Datos**: modelo de datos, integridad, migraciones y seeders, almacenamiento complementario, datos sensibles y retención/respaldos (si constan).
@@ -74,12 +74,16 @@ skills.sh.json                                # discovery para `npx skills add`
         │   ├── analisis-laravel-livewire.md # Fase 3 (se carga bajo demanda)
         │   ├── diagramas.md                 # Fase 4: tipos y reglas de legibilidad
         │   ├── manual-tecnico.md            # Fase 5: estructura y reglas del manual
+        │   ├── portada.md                   # Fase 5: diseño de la portada (colores, logos, campos)
+        │   ├── portada-template.html        # plantilla HTML de portada (1024×1536)
+        │   ├── portada-referencia.jpg       # referencia visual de portada
         │   ├── renderizado-docx.md         # Fase 7: estilo, render, Pandoc, herramientas
         │   ├── mermaid-config.json          # tema Mermaid (plantilla)
         │   ├── plantuml-style.puml          # bloque <style> PlantUML (plantilla)
         │   └── reference.docx               # plantilla Word propia (Segoe UI, 2 cm, índigo)
         └── scripts/
-            └── validate-documentation.mjs   # validador estructural de la salida
+            ├── validate-documentation.mjs   # validador estructural de la salida
+            └── render-cover.mjs             # renderiza la portada HTML a PNG (Chrome/Edge headless)
 tests/
 ├── README.md                                # comandos de autotest y smoke test
 └── fixtures/laravel-minimo/                 # repo Laravel+Livewire estático de prueba
@@ -162,7 +166,7 @@ La documentación se genera **fuera de la carpeta del proyecto**, en una carpeta
     │       ├── activity.mmd
     │       ├── sequence.mmd
     │       └── states.mmd
-    ├── assets/            # SVG renderizados de cada diagrama
+    ├── assets/            # SVG de diagramas, portada.html/png y branding/
     ├── findings.md
     ├── findings.docx
     └── reference.docx     # plantilla de estilos para Word
@@ -202,6 +206,7 @@ node .opencode/skills/analisis-tecnico/scripts/validate-documentation.mjs <carpe
   - `java` + `plantuml.jar` — renderizado de diagramas PlantUML.
 - Opcional: `rsvg-convert` o `inkscape` como conversión alternativa de SVG.
 - Opcional: renderizador BPMN 2.0 si se generan modelos formales.
+- `Chrome`, `Edge` o `Chromium` headless — renderizado de la portada HTML a PNG (`scripts/render-cover.mjs`; se puede indicar la ruta con `CHROME_PATH`).
 
 Si alguna herramienta no puede instalarse, la skill entrega las fuentes e indica el comando exacto pendiente.
 
