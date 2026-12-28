@@ -65,6 +65,7 @@ Cada afirmación técnica relevante cita su fuente (archivo, símbolo, ruta, mig
 ## Estructura
 
 ```
+skills.sh.json                                # discovery para `npx skills add`
 .opencode/
 └── skills/
     └── analisis-tecnico/
@@ -88,18 +89,32 @@ Las referencias se cargan bajo demanda: el `SKILL.md` solo apunta a ellas, reduc
 
 ## Instalación
 
+### Con npx skills (recomendado)
+
+```bash
+# Proyecto actual
+npx skills add elicordero/analisis-tecnico-skill --skill analisis-tecnico -a opencode
+
+# Global (todos los proyectos)
+npx skills add elicordero/analisis-tecnico-skill --skill analisis-tecnico -a opencode -g
+```
+
+La skill se descubre en `.opencode/skills/analisis-tecnico` mediante `skills.sh.json` de la raíz del repositorio. El instalador copia la carpeta completa (`SKILL.md`, `references/` y `scripts/`). Añade `--copy` si prefieres copiar en lugar de usar symlinks.
+
+### Instalación manual
+
 La skill se resuelve desde un directorio `skills/`. Elige un ámbito:
 
-### Global (todos tus proyectos)
+#### Global (todos tus proyectos)
 
 ```powershell
 New-Item -ItemType Directory -Force "$HOME\.config\opencode\skills" | Out-Null
 Copy-Item ".opencode\skills\analisis-tecnico" "$HOME\.config\opencode\skills\analisis-tecnico" -Recurse -Force
 ```
 
-### Por proyecto
+#### Por proyecto
 
-Clona o copia `.opencode/skills/analisis-tecnico` dentro del `.opencode/skills/` del proyecto destino.
+Clona o copia `.opencode/skills/analisis-tecnico` dentro del `.opencode/skills/` del proyecto destino (carpeta completa, incluyendo `references/` y `scripts/`).
 
 Reinicia OpenCode para que detecte la skill.
 
