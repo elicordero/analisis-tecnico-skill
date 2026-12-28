@@ -11,6 +11,25 @@ Usar un tema base claro con acentos en índigo y gris pizarra. Para Mermaid, `ht
 - Copiar `references/mermaid-config.json` a la carpeta de salida como `mermaid-config.json` y usarlo al renderizar. Debe quedar guardado junto a las fuentes para poder reproducir el renderizado.
 - Copiar el bloque de `references/plantuml-style.puml` al inicio de cada archivo `.puml`.
 
+## Portada del manual en DOCX
+
+La portada del manual técnico (ver `manual-tecnico.md`) debe quedar como primera página del DOCX, antes del índice y del contenido. En el Markdown, la portada se escribe al inicio como tabla de campos y se separa del contenido con un salto de página OpenXML:
+
+````markdown
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+````
+
+Para el manual técnico, no usar `--toc` de Pandoc (coloca el índice antes de la portada). Incluir el índice después de la portada como sección `## Índice` con enlaces a las secciones, y generar el DOCX con:
+
+```bash
+pandoc <nombre-plataforma>-manual-tecnico.md -o <nombre-plataforma>-manual-tecnico.docx \
+  --standalone --reference-doc=reference.docx --resource-path=.
+```
+
+Verificar en el DOCX que la portada es la página 1 y que la sección siguiente empieza en página nueva.
+
 Los selectores de PlantUML varían según la familia de diagrama (secuencia, clases, actividades). Renderizar un diagrama de prueba antes de aplicar el estilo a todo el conjunto.
 
 ## Renderizado de diagramas

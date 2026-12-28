@@ -52,7 +52,7 @@ Todos los diagramas usan un tema visual consistente (config de Mermaid y bloque 
 
 ## Manual técnico
 
-El entregable central es el manual técnico (`<nombre-plataforma>-manual-tecnico.md` / `<nombre-plataforma>-manual-tecnico.docx`), pensado para que otro desarrollador, un equipo de DevOps o soporte pueda entender, modificar, desplegar y heredar el sistema sin depender de quien lo escribió:
+El entregable central es el manual técnico (`<nombre-plataforma>-manual-tecnico.md` / `<nombre-plataforma>-manual-tecnico.docx`), pensado para que otro desarrollador, un equipo de DevOps o soporte pueda entender, modificar, desplegar y heredar el sistema sin depender de quien lo escribió. Incluye una **portada obligatoria** en la primera página con nombre de la plataforma, código de uso interno, encargo de elaboración, número de revisión, fecha, autor, estado, clasificación, alcance y revisión o commit analizado (los valores no aportados se marcan como `Por definir` o `No determinado`):
 
 - **Arquitectura**: capas, módulos, flujos, patrones, dependencias externas, seguridad y puntos de extensión.
 - **Datos**: modelo de datos, integridad, migraciones y seeders, almacenamiento complementario, datos sensibles y retención/respaldos (si constan).
@@ -171,7 +171,7 @@ La documentación se genera **fuera de la carpeta del proyecto**, en una carpeta
 `<nombre-plataforma>` es el nombre de la plataforma o sistema analizado: el que indique la solicitud; si no se indica, el nombre del paquete de `composer.json` o, en su defecto, el de la carpeta raíz del proyecto. Los documentos nunca se escriben dentro del proyecto. Si la carpeta de salida ya existe, se reutiliza y actualiza.
 
 - `README.md` / `README.docx`: portada e índice con alcance, limitaciones y enlaces al manual, módulos, diagramas y `findings`.
-- `<nombre-plataforma>-manual-tecnico.md` / `.docx`: guía de transferencia del sistema (arquitectura, datos, despliegue, mantenimiento y verificaciones pendientes).
+- `<nombre-plataforma>-manual-tecnico.md` / `.docx`: guía de transferencia del sistema con portada (código de uso interno, encargo de elaboración, número de revisión, nombre de la plataforma y otros datos), arquitectura, datos, despliegue, mantenimiento y verificaciones pendientes.
 - `findings.md` / `findings.docx`: discrepancias comprobadas, relaciones inferidas, áreas no analizadas y riesgos técnicos.
 - `assets/`: SVG vectoriales de cada diagrama, incrustados en el DOCX junto a su código fuente.
 - `reference.docx`: plantilla de estilos propia incluida en la skill (Segoe UI, títulos índigo, márgenes 2 cm), copiada a la salida para reproducir el formato en Word.

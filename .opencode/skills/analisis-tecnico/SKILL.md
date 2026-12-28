@@ -121,7 +121,9 @@ Generar solo los pertinentes al alcance. Respetar el límite de legibilidad: si 
 
 ## 7. Fase 5: manual técnico
 
-Leer `references/manual-tecnico.md` y redactar el manual técnico del sistema con estas secciones: resumen y metadatos, arquitectura, datos, despliegue, mantenimiento y verificación pendiente.
+Leer `references/manual-tecnico.md` y redactar el manual técnico del sistema con estas secciones: portada obligatoria, resumen y metadatos, arquitectura, datos, despliegue, mantenimiento y verificación pendiente.
+
+La portada es la primera página del documento e incluye como mínimo: nombre de la plataforma, código de uso interno, encargo de elaboración, número de revisión, fecha de elaboración, autor o equipo elaborador, estado, clasificación de la información, alcance documentado y revisión o commit analizado. Los valores no aportados se marcan como `Por definir` o `No determinado`; no se inventan.
 
 Se entrega en la carpeta de salida como:
 
@@ -143,6 +145,7 @@ Antes de finalizar:
 - Revisar que los flujos respeten las llamadas observadas.
 - Identificar relaciones circulares, acoplamientos relevantes y discrepancias.
 - Señalar cualquier información que no se haya podido comprobar.
+- Comprobar que el manual incluye la portada en la primera página con código de uso interno, encargo de elaboración, número de revisión, nombre de la plataforma y demás datos mínimos, y que el DOCX la respeta como página 1 antes del índice.
 - Verificar que el manual técnico no contenga valores de entorno, credenciales ni procedimientos inventados; cada sección sin evidencia debe indicar **No determinado**.
 - Validar que los enlaces relativos a diagramas y `assets/` resuelvan desde cada documento, incluidos los README de `modules/`.
 - Comprobar que cada documento `.md` entregable tenga su `.docx` actualizado.

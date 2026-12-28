@@ -2,6 +2,27 @@
 
 Referencia de la Fase 5. El manual técnico es el documento de transferencia del sistema. Se entrega como `<nombre-plataforma>-manual-tecnico.md` y `<nombre-plataforma>-manual-tecnico.docx` en la carpeta de salida. Debe ser autocontenido, navegable con índice y enlazar los diagramas, módulos y `findings` en lugar de duplicarlos.
 
+## Portada obligatoria
+
+El manual comienza con una portada en la primera página, antes del índice y del contenido. En el DOCX la portada ocupa una página propia y el contenido comienza en la página siguiente (ver `renderizado-docx.md`).
+
+La portada debe mostrar, como mínimo, una tabla o bloque con estos campos:
+
+| Campo | Contenido |
+|---|---|
+| Nombre de la plataforma | `<nombre-plataforma>` completo |
+| Código de uso interno | Código asignado por la organización. Si no fue indicado en la solicitud ni consta en el repositorio, usar `Por definir`; no inventarlo. |
+| Encargo de elaboración | Área, proyecto o solicitud que origina el documento. Si no se conoce, usar `Por definir`. |
+| Número de revisión | Revisión del documento (por ejemplo `01`, `02`, `1.0`). Si no fue indicada, usar `Por definir`. |
+| Fecha de elaboración | Fecha del análisis (`AAAA-MM-DD`). |
+| Autor / equipo elaborador | Responsable de la elaboración. Si no se indicó, usar `Por definir`. |
+| Estado del documento | `Borrador`, `En revisión` o `Aprobado`; por defecto `Borrador`. |
+| Clasificación de la información | Por ejemplo `Uso interno`; por defecto `Uso interno` salvo indicación contraria. |
+| Alcance documentado | Plataforma completa o módulos incluidos. |
+| Revisión o commit analizado | Rama y commit del repositorio si están disponibles; si no, `No determinado`. |
+
+Pueden añadirse otros datos útiles para la organización (área responsable, contacto técnico, sistema origen, fecha de última actualización) si se conocen. Los valores proporcionados por el usuario tienen prioridad; los que falten se marcan como `Por definir` o `No determinado`, nunca se inventan.
+
 ## Estructura mínima
 
 Incluir siempre estas secciones. Si una parte no aplica o no puede comprobarse, dejar la sección con el estado **No determinado** y el motivo.

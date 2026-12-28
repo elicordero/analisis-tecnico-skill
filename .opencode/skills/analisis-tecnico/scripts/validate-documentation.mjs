@@ -7,6 +7,8 @@ import path from 'node:path';
 import os from 'node:os';
 
 const MANUAL_SECTIONS = ['arquitectura', 'datos', 'despliegue', 'mantenimiento'];
+const COVER_FIELDS = ['codigo de uso interno', 'encargo de elaboracion', 'numero de revision', 'nombre de la plataforma'];
+const normalizeText = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const HARD_SECRET_PATTERNS = [
   [/APP_KEY\s*=\s*base64:[A-Za-z0-9+/=]{16,}/, 'APP_KEY real'],
   [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, 'clave privada PEM'],
@@ -66,10 +68,16 @@ function validate(outputDir, { projectDir } = {}) {
     const base = manualMd[0].replace(/\.md$/i, '');
     if (!rootEntries.includes(`${base}.docx`)) err(`Falta el DOCX del manual: ${base}.docx`);
     const manualText = stripFences(fs.readFileSync(path.join(outputDir, manualMd[0]), 'utf8'));
-    const headings = [...manualText.matchAll(/^#{1,6}\s+(.+)$/gm)].map((m) => m[1].toLowerCase());
+    const normalizedManual = normalizeText(manualText);
+    const headings = [...manualText.matchAll(/^#{1,6}\s+(.+)$/gm)].map((m) => normalizeText(m[1]));
     for (const section of MANUAL_SECTIONS) {
       if (!headings.some((h) => h.includes(section))) {
         err(`El manual técnico no tiene una sección que mencione "${section}".`);
+      }
+    }
+    for (const field of COVER_FIELDS) {
+      if (!normalizedManual.includes(field)) {
+        err(`La portada del manual no incluye el campo obligatorio "${field}".`);
       }
     }
   }
@@ -146,7 +154,7 @@ function writeFixture(dir) {
   fs.mkdirSync(path.join(dir, 'assets'), { recursive: true });
   const write = (name, content = '') => fs.writeFileSync(path.join(dir, name), content);
   write('README.md', '# Demo\n\n[Manual](demo-manual-tecnico.md)\n\n![Componentes](assets/components.svg)\n');
-  write('demo-manual-tecnico.md', '# Manual\n\n## Arquitectura\n\nComprobado.\n\n## Datos\n\nNo determinado.\n\n## Despliegue\n\nNo determinado.\n\n## Mantenimiento\n\nNo determinado.\n');
+  write('demo-manual-tecnico.md', '# Manual\n\n| Campo | Valor |\n|---|---|\n| Nombre de la plataforma | Demo |\n| Código de uso interno | Por definir |\n| Encargo de elaboración | Por definir |\n| Número de revisión | Por definir |\n\n## Arquitectura\n\nComprobado.\n\n## Datos\n\nNo determinado.\n\n## Despliegue\n\nNo determinado.\n\n## Mantenimiento\n\nNo determinado.\n');
   write('findings.md', '# Findings\n');
   write('components.mmd', 'flowchart LR\n  A --> B\n');
   write('assets/components.svg', '<svg xmlns="http://www.w3.org/2000/svg"></svg>\n');
@@ -178,6 +186,7 @@ function selfTest() {
 
   fs.writeFileSync(path.join(dir, 'demo-manual-tecnico.md'), '# Manual\n\n## Arquitectura\n');
   assert(validate(dir).errors.some((e) => e.includes('sección')), 'debe detectar secciones faltantes');
+  assert(validate(dir).errors.some((e) => e.includes('portada')), 'debe detectar campos de portada faltantes');
 
   const inside = path.join(project, 'analisis-tecnico-demo');
   fs.cpSync(dir, inside, { recursive: true });
