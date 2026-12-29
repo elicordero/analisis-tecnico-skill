@@ -24,10 +24,10 @@ La portada debe ocupar la **primera página completa, de borde a borde y sin má
 <w:p><w:r><w:br w:type="page"/></w:r></w:p>
 ```
 
-## Índice
+## Tabla de contenido
 ````
 
-Para el manual técnico, no usar `--toc` de Pandoc (coloca el índice antes de la portada). Incluir el índice después de la portada como sección `## Índice` con enlaces a las secciones, y generar el DOCX con:
+Para el manual técnico, no usar `--toc` de Pandoc (coloca la tabla de contenido antes de la portada). Incluir la tabla de contenido después de la portada como sección `## Tabla de contenido` con enlaces a las secciones, y generar el DOCX con:
 
 ```bash
 python <directorio-de-la-skill>/scripts/build-manual-docx.py <nombre-plataforma>-manual-tecnico.md \
@@ -36,7 +36,7 @@ python <directorio-de-la-skill>/scripts/build-manual-docx.py <nombre-plataforma>
 
 (No usar el comando simple de Pandoc para el manual: la portada quedaría dentro de los márgenes y no a página completa. Los README, `findings` y módulos no llevan portada y sí usan Pandoc normal.)
 
-Verificar en el DOCX que la portada es la página 1 a página completa sin márgenes y que el índice/contenido empieza en la página 2. Mantener además la tabla de campos de la portada en la sección **Resumen y metadatos** para que los datos sigan siendo editables y buscables en Word.
+Verificar en el DOCX que la portada es la página 1 a página completa sin márgenes y que la tabla de contenido/contenido empieza en la página 2. Mantener además la tabla de campos de la portada en la sección **Resumen y metadatos** para que los datos sigan siendo editables y buscables en Word.
 
 Los selectores de PlantUML varían según la familia de diagrama (secuencia, clases, actividades). Renderizar un diagrama de prueba antes de aplicar el estilo a todo el conjunto.
 
@@ -67,9 +67,12 @@ Convertir cada documento Markdown a DOCX con Pandoc, ejecutando desde la carpeta
 
 ```bash
 pandoc README.md -o README.docx --standalone --toc --toc-depth=3 \
+  --metadata toc-title="Tabla de contenido" \
   --reference-doc=reference.docx \
   --resource-path=.
 ```
+
+Siempre que se use `--toc`, añadir `--metadata toc-title="Tabla de contenido"` para que el título de la tabla de contenido quede en español (Pandoc usa "Table of Contents" por defecto).
 
 Para documentos en subcarpetas, incluir su carpeta en `--resource-path` para resolver los enlaces relativos (por ejemplo, `pandoc modules/nombre-modulo/README.md -o modules/nombre-modulo/README.docx ... --resource-path=modules/nombre-modulo:.`). Generar `<nombre-plataforma>-manual-tecnico.docx`, `findings.docx` y los README de módulo con el mismo procedimiento y la misma plantilla.
 

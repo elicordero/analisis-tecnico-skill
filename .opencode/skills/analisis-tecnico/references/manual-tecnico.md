@@ -32,7 +32,7 @@ Incluir siempre estas secciones. Si una parte no aplica o no puede comprobarse, 
    - Propósito del sistema (comprobado en código, rutas, vistas o documentación existente).
    - Alcance documentado, fecha del análisis y revisión o commit analizado si está disponible.
    - Stack y versiones comprobadas (PHP, Laravel, Livewire, paquetes relevantes).
-   - Índice de secciones.
+   - Tabla de contenido (índice de secciones).
 2. **Arquitectura**
    - Vista general y enlace al diagrama de componentes.
    - Capas, módulos y responsabilidades con su ubicación en el repositorio.

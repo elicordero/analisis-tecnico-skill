@@ -43,4 +43,4 @@ python <directorio-de-la-skill>/scripts/build-manual-docx.py \
 ```
 
 6. Mantener `assets/portada.html` y `assets/portada.png` (1240×1754) en la carpeta de salida junto al logo copiado. Conservar además la tabla de campos en la sección **Resumen y metadatos** del manual para que los datos sigan siendo editables y buscables en Word.
-7. Verificar en el DOCX que la portada ocupa la página 1 completa (de borde a borde, sin márgenes) y que el índice/contenido empieza en la página 2.
+7. Verificar en el DOCX que la portada ocupa la página 1 completa (de borde a borde, sin márgenes) y que la tabla de contenido/contenido empieza en la página 2.
