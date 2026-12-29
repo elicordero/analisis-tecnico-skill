@@ -4,6 +4,8 @@ Repositorio estático de ejemplo para el smoke test de la skill `analisis-tecnic
 
 ## Identidad visual
 
+- Institución: Municipalidad de Siquirres.
+- Escudo: `public/images/escudo.svg`.
 - Logo: `public/images/logo.svg`.
 - Colores de marca: `resources/css/app.css` (`--brand-primary`, `--brand-accent`, `--brand-dark`, `--brand-light`, `--brand-mid`).
 

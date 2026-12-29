@@ -6,7 +6,7 @@ Referencia de la Fase 5. El manual técnico es el documento de transferencia del
 
 El manual comienza con una portada en la primera página, antes del índice y del contenido. En el DOCX la portada ocupa una página propia y el contenido comienza en la página siguiente.
 
-La portada debe diseñarse según `references/portada.md`, usando la referencia visual `references/portada-referencia.jpg` y los **colores propios y logos de la plataforma** extraídos del repositorio o indicados en la solicitud. La portada se genera como imagen (`assets/portada.png`, con su fuente `assets/portada.html`) y se inserta como primera página del DOCX (ver `renderizado-docx.md`).
+La portada debe diseñarse según `references/portada.md`, usando la referencia visual `references/portada-referencia.jpg`, los **colores propios y logos de la plataforma** y la **cabecera institucional con el escudo de la municipalidad y el texto `Municipalidad de Siquirres`** (o la institución indicada), extraídos del repositorio o indicados en la solicitud. La portada se genera como imagen (`assets/portada.png`, con su fuente `assets/portada.html`) y se inserta como primera página del DOCX (ver `renderizado-docx.md`).
 
 La portada debe mostrar, como mínimo, una tabla o bloque con estos campos:
 

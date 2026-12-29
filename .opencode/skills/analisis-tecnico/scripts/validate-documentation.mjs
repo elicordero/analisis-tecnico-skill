@@ -102,6 +102,20 @@ function validate(outputDir, { projectDir } = {}) {
           }
         }
       }
+      const coverHtml = path.join(outputDir, 'assets', 'portada.html');
+      if (fs.existsSync(coverHtml)) {
+        const html = fs.readFileSync(coverHtml, 'utf8');
+        const placeholders = [...new Set(html.match(/\{\{[A-Z0-9_]+\}\}/g) || [])];
+        if (placeholders.length > 0) {
+          err(`assets/portada.html tiene marcadores sin reemplazar: ${placeholders.join(', ')}`);
+        }
+        if (!/escudo|shield/i.test(html)) {
+          err('assets/portada.html no incluye el escudo de la municipalidad.');
+        }
+        if (!/municipalidad|instituci/i.test(html)) {
+          err('assets/portada.html no incluye el nombre de la institución (por ejemplo Municipalidad de Siquirres).');
+        }
+      }
     }
   }
 
