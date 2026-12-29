@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Renderiza una portada HTML a PNG usando Chrome/Edge/Chromium headless.
-// Uso: node render-cover.mjs <portada.html> <portada.png> [--width 1024 --height 1536]
+// Uso: node render-cover.mjs <portada.html> <portada.png> [--width 1240 --height 1754]
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -30,8 +30,8 @@ function findBrowser() {
 const args = process.argv.slice(2);
 let htmlPath;
 let outPath;
-let width = 1024;
-let height = 1536;
+let width = 1240;
+let height = 1754;
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--width') width = Number(args[++i]);
   else if (args[i] === '--height') height = Number(args[++i]);
@@ -42,7 +42,7 @@ for (let i = 0; i < args.length; i++) {
 }
 
 if (!htmlPath || !outPath) {
-  console.error('Uso: node render-cover.mjs <portada.html> <portada.png> [--width 1024 --height 1536]');
+  console.error('Uso: node render-cover.mjs <portada.html> <portada.png> [--width 1240 --height 1754]');
   process.exit(2);
 }
 

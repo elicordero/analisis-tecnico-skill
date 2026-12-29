@@ -10,20 +10,19 @@ La portada debe diseñarse según `references/portada.md`, usando la referencia 
 
 La portada debe mostrar, como mínimo, una tabla o bloque con estos campos:
 
-| Campo | Contenido |
+| Campo | Valor predeterminado |
 |---|---|
-| Nombre de la plataforma | `<nombre-plataforma>` completo |
-| Código de uso interno | Código asignado por la organización. Si no fue indicado en la solicitud ni consta en el repositorio, usar `Por definir`; no inventarlo. |
-| Encargo de elaboración | Área, proyecto o solicitud que origina el documento. Si no se conoce, usar `Por definir`. |
-| Número de revisión | Revisión del documento (por ejemplo `01`, `02`, `1.0`). Si no fue indicada, usar `Por definir`. |
-| Fecha de elaboración | Fecha del análisis (`AAAA-MM-DD`). |
-| Autor / equipo elaborador | Responsable de la elaboración. Si no se indicó, usar `Por definir`. |
-| Estado del documento | `Borrador`, `En revisión` o `Aprobado`; por defecto `Borrador`. |
-| Clasificación de la información | Por ejemplo `Uso interno`; por defecto `Uso interno` salvo indicación contraria. |
+| Nombre de la plataforma | `<nombre-plataforma>` completo (obligatorio). |
+| Código de uso interno | `<siglas-plataforma>-MS-MT`. Las siglas son las indicadas por el usuario o, en su defecto, las iniciales en mayúsculas de las palabras significativas del nombre de la plataforma. Si no pueden determinarse, usar `Por definir-MS-MT`. |
+| Departamento elaborador (área/proyecto/solicitud) | `TIC`. Si el usuario indica otro departamento o encargo, respetarlo. |
+| Número de revisión | Inicial `1.0`. En cada actualización incremental se autoincrementa el componente menor: `1.0` → `1.1` → `1.2`. Si el usuario indica una revisión concreta, usar esa. |
+| Fecha de emisión | Fecha del análisis en formato `DD-MM-AAAA`. |
+| Estado del documento | `En revisión` (`Borrador`, `En revisión` o `Aprobado`). |
+| Clasificación de la información | `Uso interno`. |
 | Alcance documentado | Plataforma completa o módulos incluidos. |
 | Revisión o commit analizado | Rama y commit del repositorio si están disponibles; si no, `No determinado`. |
 
-Pueden añadirse otros datos útiles para la organización (área responsable, contacto técnico, sistema origen, fecha de última actualización) si se conocen. Los valores proporcionados por el usuario tienen prioridad; los que falten se marcan como `Por definir` o `No determinado`, nunca se inventan.
+Estos son los valores predeterminados; si el usuario o la solicitud indican otros, tienen prioridad. Los datos no indicados que no tengan predeterminado se marcan como `Por definir` o `No determinado`, nunca se inventan. Pueden añadirse otros datos útiles para la organización (contacto técnico, sistema origen, fecha de última actualización) si se conocen.
 
 ## Estructura mínima
 

@@ -52,7 +52,7 @@ Todos los diagramas usan un tema visual consistente (config de Mermaid y bloque 
 
 ## Manual técnico
 
-El entregable central es el manual técnico (`<nombre-plataforma>-manual-tecnico.md` / `<nombre-plataforma>-manual-tecnico.docx`), pensado para que otro desarrollador, un equipo de DevOps o soporte pueda entender, modificar, desplegar y heredar el sistema sin depender de quien lo escribió. Incluye una **portada obligatoria** en la primera página con los colores propios y logos de la plataforma, basada en la referencia visual incluida (`references/portada-referencia.jpg`), y los campos nombre de la plataforma, código de uso interno, encargo de elaboración, número de revisión, fecha, autor, estado, clasificación, alcance y revisión o commit analizado (los valores no aportados se marcan como `Por definir` o `No determinado`):
+El entregable central es el manual técnico (`<nombre-plataforma>-manual-tecnico.md` / `<nombre-plataforma>-manual-tecnico.docx`), pensado para que otro desarrollador, un equipo de DevOps o soporte pueda entender, modificar, desplegar y heredar el sistema sin depender de quien lo escribió. Incluye una **portada obligatoria** en la primera página (página completa A4, de borde a borde y sin márgenes, generada con `build-manual-docx.py`) con los colores propios y logos de la plataforma, basada en la referencia visual incluida (`references/portada-referencia.jpg`), y estos valores predeterminados: código de uso interno `<siglas-plataforma>-MS-MT`, departamento elaborador `TIC`, número de revisión `1.0` (autoincremental en cada actualización), fecha de emisión `DD-MM-AAAA`, estado `En revisión`, clasificación `Uso interno`, alcance documentado y revisión/commit (`No determinado` si no se dispone):
 
 - **Arquitectura**: capas, módulos, flujos, patrones, dependencias externas, seguridad y puntos de extensión.
 - **Datos**: modelo de datos, integridad, migraciones y seeders, almacenamiento complementario, datos sensibles y retención/respaldos (si constan).
@@ -75,7 +75,7 @@ skills.sh.json                                # discovery para `npx skills add`
         │   ├── diagramas.md                 # Fase 4: tipos y reglas de legibilidad
         │   ├── manual-tecnico.md            # Fase 5: estructura y reglas del manual
         │   ├── portada.md                   # Fase 5: diseño de la portada (colores, logos, campos)
-        │   ├── portada-template.html        # plantilla HTML de portada (1024×1536)
+        │   ├── portada-template.html        # plantilla HTML de portada (1240×1754, A4)
         │   ├── portada-referencia.jpg       # referencia visual de portada
         │   ├── renderizado-docx.md         # Fase 7: estilo, render, Pandoc, herramientas
         │   ├── mermaid-config.json          # tema Mermaid (plantilla)
@@ -83,7 +83,8 @@ skills.sh.json                                # discovery para `npx skills add`
         │   └── reference.docx               # plantilla Word propia (Segoe UI, 2 cm, índigo)
         └── scripts/
             ├── validate-documentation.mjs   # validador estructural de la salida
-            └── render-cover.mjs             # renderiza la portada HTML a PNG (Chrome/Edge headless)
+            ├── render-cover.mjs             # renderiza la portada HTML a PNG A4 (Chrome/Edge headless)
+            └── build-manual-docx.py         # manual DOCX con portada a página completa sin márgenes
 tests/
 ├── README.md                                # comandos de autotest y smoke test
 └── fixtures/laravel-minimo/                 # repo Laravel+Livewire estático de prueba
@@ -175,7 +176,7 @@ La documentación se genera **fuera de la carpeta del proyecto**, en una carpeta
 `<nombre-plataforma>` es el nombre de la plataforma o sistema analizado: el que indique la solicitud; si no se indica, el nombre del paquete de `composer.json` o, en su defecto, el de la carpeta raíz del proyecto. Los documentos nunca se escriben dentro del proyecto. Si la carpeta de salida ya existe, se reutiliza y actualiza.
 
 - `README.md` / `README.docx`: portada e índice con alcance, limitaciones y enlaces al manual, módulos, diagramas y `findings`.
-- `<nombre-plataforma>-manual-tecnico.md` / `.docx`: guía de transferencia del sistema con portada (código de uso interno, encargo de elaboración, número de revisión, nombre de la plataforma y otros datos), arquitectura, datos, despliegue, mantenimiento y verificaciones pendientes.
+- `<nombre-plataforma>-manual-tecnico.md` / `.docx`: guía de transferencia del sistema con portada (código de uso interno, departamento elaborador, número de revisión, nombre de la plataforma y otros datos), arquitectura, datos, despliegue, mantenimiento y verificaciones pendientes.
 - `findings.md` / `findings.docx`: discrepancias comprobadas, relaciones inferidas, áreas no analizadas y riesgos técnicos.
 - `assets/`: SVG vectoriales de cada diagrama, incrustados en el DOCX junto a su código fuente.
 - `reference.docx`: plantilla de estilos propia incluida en la skill (Segoe UI, títulos índigo, márgenes 2 cm), copiada a la salida para reproducir el formato en Word.
@@ -207,6 +208,7 @@ node .opencode/skills/analisis-tecnico/scripts/validate-documentation.mjs <carpe
 - Opcional: `rsvg-convert` o `inkscape` como conversión alternativa de SVG.
 - Opcional: renderizador BPMN 2.0 si se generan modelos formales.
 - `Chrome`, `Edge` o `Chromium` headless — renderizado de la portada HTML a PNG (`scripts/render-cover.mjs`; se puede indicar la ruta con `CHROME_PATH`).
+- `python` 3 (biblioteca estándar) — genera el manual DOCX con portada a página completa sin márgenes (`scripts/build-manual-docx.py`).
 
 Si alguna herramienta no puede instalarse, la skill entrega las fuentes e indica el comando exacto pendiente.
 

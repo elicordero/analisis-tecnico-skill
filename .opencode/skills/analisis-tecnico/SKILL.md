@@ -125,7 +125,7 @@ Generar solo los pertinentes al alcance. Respetar el límite de legibilidad: si 
 
 Leer `references/manual-tecnico.md` y redactar el manual técnico del sistema con estas secciones: portada obligatoria, resumen y metadatos, arquitectura, datos, despliegue, mantenimiento y verificación pendiente.
 
-La portada es la primera página del documento y sigue `references/portada.md` (referencia visual `references/portada-referencia.jpg`, plantilla `references/portada-template.html`): usa los **colores propios y logos de la plataforma** extraídos del repositorio o indicados en la solicitud, y se renderiza a `assets/portada.png` con `scripts/render-cover.mjs`. Incluye como mínimo: nombre de la plataforma, código de uso interno, encargo de elaboración, número de revisión, fecha de elaboración, autor o equipo elaborador, estado, clasificación de la información, alcance documentado y revisión o commit analizado. Los valores no aportados se marcan como `Por definir` o `No determinado`; no se inventan.
+La portada es la primera página del documento y sigue `references/portada.md` (referencia visual `references/portada-referencia.jpg`, plantilla `references/portada-template.html`): usa los **colores propios y logos de la plataforma** extraídos del repositorio o indicados en la solicitud, y se renderiza a `assets/portada.png` con `scripts/render-cover.mjs`. Incluye como mínimo: nombre de la plataforma (obligatorio), código de uso interno (`<siglas-plataforma>-MS-MT` por defecto), departamento elaborador (`TIC` por defecto), número de revisión (`1.0` inicial y autoincremental en cada actualización), fecha de emisión (`DD-MM-AAAA`), estado (`En revisión` por defecto), clasificación (`Uso interno` por defecto), alcance documentado y revisión o commit analizado (`No determinado` si no se dispone). Los valores indicados por el usuario tienen prioridad; los que no tengan predeterminado se marcan como `Por definir` o `No determinado`; no se inventan.
 
 Se entrega en la carpeta de salida como:
 
@@ -147,7 +147,7 @@ Antes de finalizar:
 - Revisar que los flujos respeten las llamadas observadas.
 - Identificar relaciones circulares, acoplamientos relevantes y discrepancias.
 - Señalar cualquier información que no se haya podido comprobar.
-- Comprobar que el manual incluye la portada en la primera página con código de uso interno, encargo de elaboración, número de revisión, nombre de la plataforma y demás datos mínimos; que usa los colores y logos propios de la plataforma cuando existan; y que el DOCX respeta la portada como página 1 antes del índice.
+- Comprobar que el manual incluye la portada en la primera página con nombre de la plataforma, código de uso interno, departamento elaborador, número de revisión, fecha de emisión y demás datos mínimos; que usa los colores y logos propios de la plataforma cuando existan; y que el DOCX respeta la portada como página 1 a página completa (A4, sin márgenes) antes del índice.
 - Verificar que el manual técnico no contenga valores de entorno, credenciales ni procedimientos inventados; cada sección sin evidencia debe indicar **No determinado**.
 - Validar que los enlaces relativos a diagramas y `assets/` resuelvan desde cada documento, incluidos los README de `modules/`.
 - Comprobar que cada documento `.md` entregable tenga su `.docx` actualizado.
@@ -257,10 +257,11 @@ Cuando se solicite actualizar la documentación:
 2. Compararlos con el código actual.
 3. Identificar cambios de clases, tablas, rutas, configuración operativa y dependencias.
 4. Actualizar únicamente los diagramas y las secciones del manual afectados.
-5. Conservar los nombres y formatos establecidos.
-6. Eliminar información obsoleta solo cuando se haya confirmado que ya no corresponde al sistema.
-7. Volver a renderizar los diagramas afectados y regenerar los DOCX correspondientes (`README`, `<nombre-plataforma>-manual-tecnico`, `findings` y módulos afectados).
-8. Registrar las áreas que no pudieron verificarse.
+5. Si se actualiza el manual técnico, incrementar automáticamente el número de revisión de la portada sumando 0,1 al componente menor (`1.0` → `1.1` → `1.2`), actualizar la fecha de emisión y conservar los demás datos de portada. Si el usuario indica una revisión concreta, respetarla.
+6. Conservar los nombres y formatos establecidos.
+7. Eliminar información obsoleta solo cuando se haya confirmado que ya no corresponde al sistema.
+8. Volver a renderizar los diagramas y la portada afectados y regenerar los DOCX correspondientes (`README`, `<nombre-plataforma>-manual-tecnico`, `findings` y módulos afectados).
+9. Registrar las áreas que no pudieron verificarse.
 
 No sobrescribir documentación arquitectónica existente sin revisar su contenido.
 

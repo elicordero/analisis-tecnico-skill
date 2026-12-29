@@ -14,44 +14,45 @@
     --surface: #ffffff;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; width: 1024px; height: 1536px; background: var(--surface); }
+  /* A4 vertical a 150 dpi: 1240 x 1754 px (sin márgenes, página completa) */
+  html, body { margin: 0; padding: 0; width: 1240px; height: 1754px; background: var(--surface); }
   body { font-family: "Segoe UI", Inter, Helvetica, Arial, sans-serif; color: var(--brand-dark); }
-  .cover { position: relative; width: 1024px; height: 1536px; overflow: hidden; background: var(--surface); }
+  .cover { position: relative; width: 1240px; height: 1754px; overflow: hidden; background: var(--surface); }
 
   /* Formas decorativas con la paleta de la plataforma */
   .shape { position: absolute; background: var(--brand-light); z-index: 0; }
-  .shape-a { width: 640px; height: 640px; border-radius: 120px; right: -250px; top: -190px; transform: rotate(32deg); }
-  .shape-b { width: 330px; height: 330px; border-radius: 70px; right: -105px; top: 520px; transform: rotate(32deg); background: var(--brand-mid); opacity: .30; }
-  .shape-c { width: 280px; height: 280px; border-radius: 70px; left: -150px; top: 870px; transform: rotate(32deg); opacity: .75; }
-  .ribbon { position: absolute; right: -170px; bottom: -130px; width: 560px; height: 380px; transform: rotate(-34deg); background: var(--brand-primary); z-index: 0; }
-  .ribbon.dark { right: -260px; bottom: -210px; background: var(--brand-dark); }
-  .art { position: absolute; right: 56px; top: 600px; width: 300px; height: 300px; border: 44px solid var(--brand-mid); border-radius: 50%; opacity: .28; z-index: 0; }
-  .art::after { content: ""; position: absolute; inset: 40px; border: 16px solid var(--brand-primary); border-radius: 50%; opacity: .55; }
+  .shape-a { width: 780px; height: 780px; border-radius: 140px; right: -300px; top: -220px; transform: rotate(32deg); }
+  .shape-b { width: 400px; height: 400px; border-radius: 85px; right: -125px; top: 640px; transform: rotate(32deg); background: var(--brand-mid); opacity: .30; }
+  .shape-c { width: 340px; height: 340px; border-radius: 85px; left: -180px; top: 1060px; transform: rotate(32deg); opacity: .75; }
+  .ribbon { position: absolute; right: -200px; bottom: -160px; width: 680px; height: 460px; transform: rotate(-34deg); background: var(--brand-primary); z-index: 0; }
+  .ribbon.dark { right: -310px; bottom: -255px; background: var(--brand-dark); }
+  .art { position: absolute; right: 60px; top: 740px; width: 360px; height: 360px; border: 52px solid var(--brand-mid); border-radius: 50%; opacity: .28; z-index: 0; }
+  .art::after { content: ""; position: absolute; inset: 48px; border: 20px solid var(--brand-primary); border-radius: 50%; opacity: .55; }
 
-  .inner { position: relative; z-index: 2; height: 100%; padding: 64px 72px 54px; display: flex; flex-direction: column; }
+  .inner { position: relative; z-index: 2; height: 100%; padding: 78px 88px 64px; display: flex; flex-direction: column; }
 
   /* Bloque de marca */
-  .brand { display: flex; align-items: center; gap: 24px; max-width: 720px; }
-  .logo { width: 84px; height: 84px; object-fit: contain; flex: 0 0 auto; }
-  .logo-fallback { width: 84px; height: 84px; border-radius: 18px; background: var(--brand-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 42px; font-weight: 800; flex: 0 0 auto; }
-  .divider { width: 2px; height: 78px; background: var(--brand-primary); flex: 0 0 auto; }
-  .platform-name { font-size: 40px; font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; }
-  .tagline { margin-top: 6px; font-size: 20px; color: var(--muted); }
+  .brand { display: flex; align-items: center; gap: 28px; max-width: 860px; }
+  .logo { width: 104px; height: 104px; object-fit: contain; flex: 0 0 auto; }
+  .logo-fallback { width: 104px; height: 104px; border-radius: 22px; background: var(--brand-primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 52px; font-weight: 800; flex: 0 0 auto; }
+  .divider { width: 2px; height: 96px; background: var(--brand-primary); flex: 0 0 auto; }
+  .platform-name { font-size: 48px; font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; }
+  .tagline { margin-top: 8px; font-size: 24px; color: var(--muted); }
 
   /* Título */
-  .hero { margin-top: 220px; max-width: 780px; }
-  .eyebrow { font-size: 25px; font-weight: 600; letter-spacing: .30em; text-transform: uppercase; color: var(--muted); }
-  .rule { width: 280px; height: 3px; background: var(--brand-primary); margin: 18px 0 28px; }
-  h1 { margin: 0; font-size: 76px; line-height: 1.04; font-weight: 800; letter-spacing: -0.02em; color: var(--brand-dark); }
-  .subtitle { margin: 30px 0 0; max-width: 660px; font-size: 29px; line-height: 1.35; color: var(--muted); }
+  .hero { margin-top: 250px; max-width: 960px; }
+  .eyebrow { font-size: 28px; font-weight: 600; letter-spacing: .30em; text-transform: uppercase; color: var(--muted); }
+  .rule { width: 320px; height: 3px; background: var(--brand-primary); margin: 20px 0 30px; }
+  h1 { margin: 0; font-size: 90px; line-height: 1.04; font-weight: 800; letter-spacing: -0.02em; color: var(--brand-dark); }
+  .subtitle { margin: 34px 0 0; max-width: 820px; font-size: 34px; line-height: 1.35; color: var(--muted); }
 
   /* Metadatos */
-  .meta { margin-top: auto; max-width: 820px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; row-gap: 18px; padding: 26px 30px; border-left: 4px solid var(--brand-primary); background: linear-gradient(90deg, var(--brand-light) 0%, rgba(255,255,255,0) 100%); border-radius: 0 16px 16px 0; }
-  .meta-item .label { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .meta-item .value { margin-top: 3px; font-size: 18px; font-weight: 700; line-height: 1.25; color: var(--brand-dark); }
+  .meta { margin-top: auto; max-width: 1010px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; row-gap: 20px; padding: 28px 36px; border-left: 5px solid var(--brand-primary); background: linear-gradient(90deg, var(--brand-light) 0%, rgba(255,255,255,0) 100%); border-radius: 0 18px 18px 0; }
+  .meta-item .label { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .meta-item .value { margin-top: 4px; font-size: 21px; font-weight: 700; line-height: 1.25; color: var(--brand-dark); }
   .meta-item.wide { grid-column: 1 / -1; }
 
-  .footer { margin-top: 30px; padding-top: 20px; border-top: 2px solid var(--brand-primary); display: flex; align-items: center; justify-content: space-between; gap: 20px; max-width: 820px; font-size: 14px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  .footer { margin-top: 34px; padding-top: 22px; border-top: 2px solid var(--brand-primary); display: flex; align-items: center; gap: 20px; max-width: 1010px; font-size: 15px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -84,9 +85,8 @@
     <div class="meta">
       <div class="meta-item"><div class="label">Número de revisión</div><div class="value">{{REVISION}}</div></div>
       <div class="meta-item"><div class="label">Fecha de emisión</div><div class="value">{{FECHA}}</div></div>
-      <div class="meta-item"><div class="label">Autor / equipo elaborador</div><div class="value">{{AUTOR}}</div></div>
+      <div class="meta-item"><div class="label">Departamento elaborador</div><div class="value">{{DEPARTAMENTO}}</div></div>
       <div class="meta-item"><div class="label">Código de uso interno</div><div class="value">{{CODIGO_INTERNO}}</div></div>
-      <div class="meta-item"><div class="label">Encargo de elaboración</div><div class="value">{{ENCARGO}}</div></div>
       <div class="meta-item"><div class="label">Estado del documento</div><div class="value">{{ESTADO}}</div></div>
       <div class="meta-item"><div class="label">Clasificación</div><div class="value">{{CLASIFICACION}}</div></div>
       <div class="meta-item"><div class="label">Alcance documentado</div><div class="value">{{ALCANCE}}</div></div>

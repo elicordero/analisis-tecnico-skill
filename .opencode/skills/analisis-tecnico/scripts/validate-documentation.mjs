@@ -7,7 +7,7 @@ import path from 'node:path';
 import os from 'node:os';
 
 const MANUAL_SECTIONS = ['arquitectura', 'datos', 'despliegue', 'mantenimiento'];
-const COVER_FIELDS = ['codigo de uso interno', 'encargo de elaboracion', 'numero de revision', 'nombre de la plataforma'];
+const COVER_FIELDS = ['codigo de uso interno', 'departamento elaborador', 'numero de revision', 'nombre de la plataforma'];
 const normalizeText = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const HARD_SECRET_PATTERNS = [
   [/APP_KEY\s*=\s*base64:[A-Za-z0-9+/=]{16,}/, 'APP_KEY real'],
@@ -88,6 +88,20 @@ function validate(outputDir, { projectDir } = {}) {
       if (firstSection >= 0 && coverMatch.index > firstSection) {
         err('La imagen de portada debe aparecer al inicio del manual, antes de las secciones.');
       }
+      const linkMatch = manualText.match(/\]\(([^)]*portada\.(?:png|jpe?g))\)/i);
+      if (linkMatch) {
+        const coverPath = path.resolve(outputDir, decodeURIComponent(linkMatch[1]));
+        if (coverPath.toLowerCase().endsWith('.png') && fs.existsSync(coverPath)) {
+          const buf = fs.readFileSync(coverPath);
+          if (buf.length >= 24 && buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) {
+            const w = buf.readUInt32BE(16);
+            const h = buf.readUInt32BE(20);
+            if (Math.abs(w / h - 210 / 297) > 0.03) {
+              err(`La portada debe tener proporción A4 (210:297); la imagen es ${w}x${h}.`);
+            }
+          }
+        }
+      }
     }
   }
 
@@ -159,14 +173,22 @@ function assert(condition, message) {
   if (!condition) throw new Error(`self-test falló: ${message}`);
 }
 
+function a4PngHeader(w = 1240, h = 1754) {
+  const buf = Buffer.alloc(24);
+  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(buf, 0);
+  buf.writeUInt32BE(w, 16);
+  buf.writeUInt32BE(h, 20);
+  return buf;
+}
+
 function writeFixture(dir) {
   fs.mkdirSync(path.join(dir, 'assets'), { recursive: true });
   const write = (name, content = '') => fs.writeFileSync(path.join(dir, name), content);
   write('README.md', '# Demo\n\n[Manual](demo-manual-tecnico.md)\n\n![Componentes](assets/components.svg)\n');
-  write('demo-manual-tecnico.md', '![Portada del manual técnico](assets/portada.png){width=16cm}\n\n| Campo | Valor |\n|---|---|\n| Nombre de la plataforma | Demo |\n| Código de uso interno | Por definir |\n| Encargo de elaboración | Por definir |\n| Número de revisión | Por definir |\n\n## Arquitectura\n\nComprobado.\n\n## Datos\n\nNo determinado.\n\n## Despliegue\n\nNo determinado.\n\n## Mantenimiento\n\nNo determinado.\n');
+  write('demo-manual-tecnico.md', '![Portada del manual técnico](assets/portada.png)\n\n| Campo | Valor |\n|---|---|\n| Nombre de la plataforma | Demo |\n| Código de uso interno | DEMO-MS-MT |\n| Departamento elaborador | TIC |\n| Número de revisión | 1.0 |\n\n## Arquitectura\n\nComprobado.\n\n## Datos\n\nNo determinado.\n\n## Despliegue\n\nNo determinado.\n\n## Mantenimiento\n\nNo determinado.\n');
   write('findings.md', '# Findings\n');
   write('components.mmd', 'flowchart LR\n  A --> B\n');
-  write('assets/portada.png', 'placeholder');
+  write('assets/portada.png', a4PngHeader());
   write('assets/components.svg', '<svg xmlns="http://www.w3.org/2000/svg"></svg>\n');
   write('mermaid-config.json', '{}\n');
   for (const name of ['README.docx', 'demo-manual-tecnico.docx', 'findings.docx', 'reference.docx']) {
@@ -193,6 +215,10 @@ function selfTest() {
   fs.writeFileSync(path.join(dir, 'findings.md'), 'APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=\n');
   assert(validate(dir).errors.some((e) => e.includes('APP_KEY')), 'debe detectar secreto');
   fs.writeFileSync(path.join(dir, 'findings.md'), '# Findings\n');
+
+  fs.writeFileSync(path.join(dir, 'assets/portada.png'), a4PngHeader(1024, 1536));
+  assert(validate(dir).errors.some((e) => e.includes('proporción A4')), 'debe detectar portada que no es A4');
+  fs.writeFileSync(path.join(dir, 'assets/portada.png'), a4PngHeader());
 
   fs.writeFileSync(path.join(dir, 'demo-manual-tecnico.md'), '# Manual\n\n## Arquitectura\n');
   assert(validate(dir).errors.some((e) => e.includes('sección')), 'debe detectar secciones faltantes');

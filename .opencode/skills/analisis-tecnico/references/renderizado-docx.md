@@ -13,12 +13,12 @@ Usar un tema base claro con acentos en índigo y gris pizarra. Para Mermaid, `ht
 
 ## Portada del manual en DOCX
 
-La portada del manual técnico se diseña y renderiza según `portada.md` (referencia visual `portada-referencia.jpg`, plantilla `portada-template.html`, script `scripts/render-cover.mjs`), con los colores y logos propios de la plataforma. Generar `assets/portada.html`, `assets/portada.png` (1024×1536) y, si hay logo, copiarlo a `assets/branding/`.
+La portada del manual técnico se diseña y renderiza según `portada.md` (referencia visual `portada-referencia.jpg`, plantilla `portada-template.html`, script `scripts/render-cover.mjs`), con los colores y logos propios de la plataforma. Generar `assets/portada.html`, `assets/portada.png` (1240×1754, proporción A4) y, si hay logo, copiarlo a `assets/branding/`.
 
-La portada debe quedar como primera página del DOCX, antes del índice y del contenido. El manual Markdown empieza con la imagen de portada y un salto de página OpenXML:
+La portada debe ocupar la **primera página completa, de borde a borde y sin márgenes**. Para lograrlo, el manual Markdown empieza con la imagen de portada y un salto de página OpenXML, y el DOCX se construye con `scripts/build-manual-docx.py`: el script omite esa imagen del cuerpo, ejecuta Pandoc sin `--toc` y antepone la portada anclada a la página A4 completa en una sección de márgenes cero; el contenido continúa en una sección A4 con márgenes de 2 cm.
 
 ````markdown
-![Portada del manual técnico](assets/portada.png){width=16cm}
+![Portada del manual técnico](assets/portada.png)
 
 ```{=openxml}
 <w:p><w:r><w:br w:type="page"/></w:r></w:p>
@@ -30,11 +30,13 @@ La portada debe quedar como primera página del DOCX, antes del índice y del co
 Para el manual técnico, no usar `--toc` de Pandoc (coloca el índice antes de la portada). Incluir el índice después de la portada como sección `## Índice` con enlaces a las secciones, y generar el DOCX con:
 
 ```bash
-pandoc <nombre-plataforma>-manual-tecnico.md -o <nombre-plataforma>-manual-tecnico.docx \
-  --standalone --reference-doc=reference.docx --resource-path=.
+python <directorio-de-la-skill>/scripts/build-manual-docx.py <nombre-plataforma>-manual-tecnico.md \
+  assets/portada.png --reference-doc reference.docx
 ```
 
-Verificar en el DOCX que la portada es la página 1 y que la sección siguiente empieza en página nueva. Mantener además la tabla de campos de la portada en la sección **Resumen y metadatos** para que los datos sigan siendo editables y buscables en Word.
+(No usar el comando simple de Pandoc para el manual: la portada quedaría dentro de los márgenes y no a página completa. Los README, `findings` y módulos no llevan portada y sí usan Pandoc normal.)
+
+Verificar en el DOCX que la portada es la página 1 a página completa sin márgenes y que el índice/contenido empieza en la página 2. Mantener además la tabla de campos de la portada en la sección **Resumen y metadatos** para que los datos sigan siendo editables y buscables en Word.
 
 Los selectores de PlantUML varían según la familia de diagrama (secuencia, clases, actividades). Renderizar un diagrama de prueba antes de aplicar el estilo a todo el conjunto.
 
@@ -93,5 +95,6 @@ El entregable requiere herramientas externas. Detectar su disponibilidad. **Preg
 - Opcional: `rsvg-convert` o `inkscape` como conversión alternativa de SVG.
 - Opcional: renderizador BPMN 2.0 si se generan modelos formales.
 - `Chrome`, `Edge` o `Chromium` headless — renderizado de la portada HTML a PNG (`scripts/render-cover.mjs`, ruta forzable con `CHROME_PATH`).
+- `python` 3 (solo biblioteca estándar) — construcción del DOCX del manual con portada a página completa (`scripts/build-manual-docx.py`).
 
 Informar siempre qué herramientas se instalaron. No instalar de forma silenciosa.
